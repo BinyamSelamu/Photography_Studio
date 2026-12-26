@@ -1,0 +1,588 @@
+
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #090909;
+    --dark: #121212;
+    --gold: #c9a45c;
+    --white: #ffffff;
+    --gray: #aaaaaa;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+span {
+    color: var(--gold);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =================================
+   2. NAVIGATION
+================================= */
+
+.header {
+    background: rgba(9, 9, 9, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #292929;
+}
+
+.navbar {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    border: 1px solid var(--gold);
+    padding: 10px 20px;
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background:
+        linear-gradient(90deg,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.2)),
+        url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1800")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #dddddd;
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =================================
+   4. BUTTONS
+================================= */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid var(--gold);
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.btn-outline {
+    color: var(--gold);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+
+/* =================================
+   5. SECTION HEADINGS
+================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--gray);
+}
+
+
+/* =================================
+   6. ABOUT SECTION
+================================= */
+
+.about {
+    background: var(--dark);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.about-content p:not(.subtitle) {
+    color: var(--gray);
+    margin: 20px 0;
+}
+
+.text-link {
+    color: var(--gold);
+    display: inline-block;
+    margin-top: 15px;
+}
+
+
+/* =================================
+   7. SERVICES
+================================= */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--dark);
+    padding: 35px 22px;
+    border: 1px solid #292929;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+
+/* =================================
+   8. PORTFOLIO
+================================= */
+
+.portfolio {
+    background: var(--dark);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    font-size: 18px;
+}
+
+
+/* =================================
+   9. PACKAGES
+================================= */
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.package-card {
+    background: var(--dark);
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid #333;
+    position: relative;
+}
+
+.package-card.featured {
+    border: 1px solid var(--gold);
+    transform: translateY(-10px);
+}
+
+.package-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+}
+
+.package-price {
+    color: var(--gold);
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.package-card ul {
+    list-style: none;
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.package-card li {
+    padding: 8px;
+    border-bottom: 1px solid #292929;
+}
+
+.popular {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--gold);
+    color: black;
+    padding: 5px 12px;
+    font-size: 10px;
+}
+
+
+/* =================================
+   10. BOOKING FORM
+================================= */
+
+.booking {
+    background: var(--dark);
+}
+
+.booking-container {
+    max-width: 850px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #1d1d1d;
+    border: 1px solid #444;
+    padding: 14px;
+    color: white;
+    font-family: inherit;
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 1px solid var(--gold);
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.booking form > button {
+    margin-top: 25px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    color: var(--gold);
+}
+
+
+/* =================================
+   11. CONTACT
+================================= */
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.contact-links a {
+    border: 1px solid var(--gold);
+    padding: 15px 30px;
+    color: var(--gold);
+    transition: 0.3s;
+}
+
+.contact-links a:hover {
+    background: var(--gold);
+    color: black;
+}
+
+
+/* =================================
+   12. FOOTER
+================================= */
+
+.footer {
+    background: #050505;
+    text-align: center;
+    padding: 45px 0;
+    border-top: 1px solid #292929;
+}
+
+.footer p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.copyright {
+    margin-top: 25px !important;
+}
+
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        flex-direction: column;
+        padding: 30px;
+        border-top: 1px solid #333;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .about-grid,
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .package-card.featured {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .service-grid,
+    .gallery,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 280px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+}
+/* NINA PICTURES LOGO */
+
+.studio-logo {
+    width: 160px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
